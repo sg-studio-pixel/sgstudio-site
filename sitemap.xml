@@ -1,10 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://sgstudio.co.uk/</loc></url>
-  <url><loc>https://sgstudio.co.uk/sketches</loc></url>
-  <url><loc>https://sgstudio.co.uk/art</loc></url>
-  <url><loc>https://sgstudio.co.uk/video</loc></url>
-  <url><loc>https://sgstudio.co.uk/music</loc></url>
-  <url><loc>https://sgstudio.co.uk/wonder</loc></url>
-  <url><loc>https://sgstudio.co.uk/contact</loc></url>
+  <url><loc>https://sgstudio.co.uk/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/business/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/business/valentines/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/business/brand-kit/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/business/stop-the-crowd/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/personal/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/personal/the-story-of-us/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/personal/the-story-of-us/sample/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/personal/weddings/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/portfolio/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/about/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/faq/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/contact/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/sketches/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/unwind/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/art/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/video/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/music/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://sgstudio.co.uk/wonder/</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
