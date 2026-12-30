@@ -1,9 +1,9 @@
 # SG Studio by Sofia Gaspar
 
-> I'm Sofia Gaspar, and SG Studio is my design studio in Birstall, Leicestershire, England. For businesses, I do branding, websites, packaging, product design, photo, video, social media, print, software and marketing. For weddings, holidays and other big or small occasions, I make bespoke stationery, prints, songs and personalised gifts. Clients across the UK and abroad.
+> I'm Sofia Gaspar, and SG Studio is my design studio in Birstall, Leicester, England. For businesses, I do branding, websites, packaging, product design, photo, video, social media, print, software and marketing. For weddings, holidays and other big or small occasions, I make bespoke stationery, prints, songs and personalised gifts. Clients across the UK and abroad.
 
 - Founder: Sofia Gaspar
-- Location: Birstall, Leicestershire, UK
+- Location: Birstall, Leicester, Leicestershire, UK
 - Email: sofiagaspar.studio@gmail.com
 - Phone: 07342 794414
 - Website: https://sgstudio.co.uk/
@@ -13,6 +13,8 @@
 ## For businesses
 
 - [Business](https://sgstudio.co.uk/business/): services, bundles and clients
+- [Brand design in Leicester](https://sgstudio.co.uk/business/brand-design/): logos, brand guides, print and packaging
+- [Website design in Leicester](https://sgstudio.co.uk/business/website-design/): new sites, redesigns and online shops
 - [Brand kit](https://sgstudio.co.uk/business/brand-kit/): logo, brand guide, website and client acquisition map
 - [Show Some Love](https://sgstudio.co.uk/business/valentines/): Valentine's designs for brands, from £150
 - [Business bundles](https://sgstudio.co.uk/business/#bundles): seasonal posts from £150, a month of social posts £400, opening day £795 with printing, a stall game with printing £695, product launch from £1,200, Google listing £250
