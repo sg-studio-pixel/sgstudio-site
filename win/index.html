@@ -57,6 +57,9 @@ dialog[open]{display:flex;flex-direction:column;align-items:center}
 .sk-win small{display:block;font-size:14px;line-height:1.35;margin-top:8px}.sk-win .how{font-size:16px;font-weight:600}.sk-win .how a{overflow-wrap:anywhere}
 .is-won .sk-go{background:none;color:inherit;text-decoration:underline;padding:4px;margin-top:6px;font-size:16px}
 @container (max-width:360px){.is-won{padding:12px 12px 8px}.is-won h3{font-size:28px;margin:0}.is-won .prize{font-size:62px}.is-won .how{font-size:14.5px}.is-won .word{padding:8px;margin:6px 0}.is-won .copy{margin:0 0 6px}.sk-win strong{font-size:14.5px;line-height:1.3;display:block}}
+.claim{display:grid;gap:10px;margin:10px 0 4px;text-align:left}.claim label{font-weight:700;font-size:18px}
+.claim input{user-select:text;-webkit-user-select:text;width:100%;font:600 18px Syne,sans-serif;padding:12px;min-height:50px;border:2px solid #1d0633;border-radius:0;background:#fff;color:#1d0633;color-scheme:light}
+.claim button{background:#1d0633;color:#fff;border:0;font-weight:700;font-size:18px;min-height:50px}.claim .bad{font-size:16px;font-weight:700}
 /* cups */
 .cups{background:radial-gradient(80% 50% at 50% 30%,#7d3bd6,#35125f)}
 .cups-table{position:absolute;inset:78% 0 0;background:#ff8a3d;box-shadow:inset 0 10px #ffb067}
@@ -84,13 +87,13 @@ dialog[open]{display:flex;flex-direction:column;align-items:center}
 </head>
 <body>
 <div id="page">
-<header class="top"><div><div><h1>Beat a game.<br>Get 20% off.</h1><p>Win any one of these and you get a one-time code.</p></div><img src="door.svg" alt=""></div></header>
+<header class="top"><div><div><h1>Beat a game.<br>Get 20% off.</h1><p>Win any one of these and you get a silly code to spend.</p></div><img src="door.svg" alt=""></div></header>
 <main>
 <button class="won" id="again" hidden></button>
 <ul class="pick" id="pick"></ul>
 <div class="end">
-<p><strong>What you get:</strong> a one-time code for 20% off the one thing you want from me. One win per person, and it can't be added to another offer.</p>
-<p><strong>How to use it:</strong> send me the code with your order. <a href="mailto:sofiagaspar.studio@gmail.com">sofiagaspar.studio@gmail.com</a> or <a href="tel:+447342794414">07342 794414</a>.</p>
+<p><strong>What you get:</strong> a one-time code for 20% off the one thing you want from me. One code per email, and it can't be added to another offer.</p>
+<p><strong>How to use it:</strong> send me the code from the email you used to get it. <a href="mailto:sofiagaspar.studio@gmail.com">sofiagaspar.studio@gmail.com</a> or <a href="tel:+447342794414">07342 794414</a>.</p>
 <p>Only here to relax? <a href="https://sgstudio.co.uk/unwind/">There are games with no prize too</a>.</p>
 <p><a href="https://sgstudio.co.uk/">See what I make</a></p>
 </div>

@@ -17,16 +17,27 @@ const GAMES = {
 // ---- the winning card, with a one-time code made by codes.js. One per phone: win again and you see the same code.
 const long = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 const mail = (code) => `mailto:sofiagaspar.studio@gmail.com?subject=${encodeURIComponent('I beat a game: ' + code)}&body=${encodeURIComponent(`Hi Sofia,\n\nMy 20% off code is ${code}.\n\nI'd like: `)}`;
-const winHTML = (w) => `<span class="prize">20% off</span><p class="how">the thing you want. Your one-time code is:</p><span class="word" id="code">${w.code}</span><button type="button" class="copy">Copy my code</button><p class="how">Send it with your order: <a href="${mail(w.code)}">sofiagaspar.studio@gmail.com</a> or 07342 794414.</p><small>${GAMES[w.id].name}, ${long(new Date(w.at))}. Works once. One win per person, one thing per win. Can't be added to another offer.</small>`;
+const safe = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+const winHTML = (w) => `<span class="prize">20% off</span><p class="how">the thing you want. Your code is:</p><span class="word" id="code">${w.code}</span><button type="button" class="copy">Copy my code</button><p class="how">Send it with your order: <a href="${mail(w.code)}">sofiagaspar.studio@gmail.com</a> or 07342 794414.</p><small>${GAMES[w.id].name}, ${long(new Date(w.at))}. This code only works for ${safe(w.email)}, and only once. Can't be added to another offer.</small>`;
+const askHTML = `<span class="prize">20% off</span><form class="claim"><label for="em">Put your email in to get your code</label><input id="em" name="email" type="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" required><p class="bad" role="alert" hidden></p><button>Get my code</button></form><small>One code per email, so use the one you'll order with. It's only used to make your code. You won't be added to a mailing list.</small>`;
+// a win is kept on the phone from the moment it happens, and gets its code once there's an email
 let mine = null;
-const saved = () => { try { const w = JSON.parse(localStorage.sgwin); return GAMES[w.id] && winCodes.read(w.code) && !isNaN(new Date(w.at)) ? w : mine; } catch { return mine; } };
-const won = (id) => { if (!saved()) { const d = new Date(); mine = { id, at: d.toISOString(), code: winCodes.make(id, d) }; try { localStorage.sgwin = JSON.stringify(mine); } catch {} } showSaved(); return winHTML(saved()); };
+const saved = () => { try { const w = JSON.parse(localStorage.sgwin); return GAMES[w.id] && !isNaN(new Date(w.at)) ? { ...w, code: w.email ? winCodes.make(w.email) : '' } : mine; } catch { return mine; } };
+const keep = (w) => { mine = w; try { localStorage.sgwin = JSON.stringify(w); } catch {} showSaved(); };
+const prizeHTML = () => (saved().code ? winHTML(saved()) : askHTML);
+const won = (id) => { if (!saved()) keep({ id, at: new Date().toISOString() }); return prizeHTML(); };
+document.addEventListener('submit', (e) => {
+  if (!e.target.matches('.claim')) return;
+  e.preventDefault(); const f = e.target, email = f.email.value.trim(), bad = $('.bad', f);
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { bad.textContent = "That email doesn't look right. Check it and try again."; bad.hidden = false; f.email.focus(); return; }
+  const { id, at } = saved(), box = f.parentNode; keep({ id, at, email }); box.innerHTML = prizeHTML(); $('.copy', box).focus({ preventScroll: true }); (box.closest('.is-won') || box).scrollTop = 0;
+});
 document.addEventListener('click', async (e) => {
   const b = e.target.closest('.copy'); if (!b) return;
   try { await navigator.clipboard.writeText(saved().code); b.textContent = 'Copied'; }
   catch { getSelection().selectAllChildren($('#code')); b.textContent = 'Press and hold the code to copy'; }
 });
-function showSaved() { const w = saved(), b = $('#again'); b.hidden = !w; if (w) b.textContent = `You've won. Show my code again`; }
+function showSaved() { const w = saved(), b = $('#again'); b.hidden = !w; if (w) b.textContent = w.code ? `You've won. Show my code again` : `You've won. Get my code`; }
 
 // ---- shared card for the three games below
 function frame(el, cls, o) {
@@ -143,7 +154,7 @@ const dlg = $('#dlg'), stage = $('#stage'); let stop, from;
 function open(name) { $('#dn').textContent = name; dlg.showModal(); document.body.style.overflow = 'hidden'; }
 $('#pick').innerHTML = Object.entries(GAMES).map(([id, g]) => `<li><button type="button" data-g="${id}" style="--c:${g.colour}"><h2>${g.name}</h2><svg viewBox="0 0 64 64" aria-hidden="true">${g.icon}</svg></button></li>`).join('');
 $('#pick').onclick = (e) => { from = e.target.closest('[data-g]'); if (!from) return; const id = from.dataset.g; open(''); stop = play[id](stage); };
-$('#again').onclick = (e) => { const w = saved(); if (!w) return; from = e.currentTarget; open('Your win'); stage.innerHTML = `<div class="sk cups"><div class="sk-card is-won"><h3>You did it</h3><div class="sk-win">${winHTML(w)}</div></div></div>`; };
+$('#again').onclick = (e) => { const w = saved(); if (!w) return; from = e.currentTarget; open('Your win'); stage.innerHTML = `<div class="sk cups"><div class="sk-card is-won"><h3>You did it</h3><div class="sk-win">${prizeHTML()}</div></div></div>`; };
 $('#shut').onclick = () => dlg.close();
 dlg.onclose = () => { stop?.(); stop = null; stage.innerHTML = ''; document.body.style.overflow = ''; from?.focus(); };
 showSaved();
