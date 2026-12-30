@@ -1,6 +1,6 @@
 {
 // How hard each game is. Bigger numbers mean fewer winners.
-const HARD = { cakeLayers: 12, ballRounds: 7, pictures: 5, oddRounds: 12, oddSeconds: 7 };
+const HARD = { cakeLayers: 12, ballRounds: 7, oddRounds: 12, oddSeconds: 7 };
 
 const $ = (s, r = document) => r.querySelector(s);
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -9,8 +9,8 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const GAMES = {
   cake: { name: 'Stack the cake', colour: '#ffd36a', icon: '<path d="M8 58h48v-9H8z" fill="#fffdf2"/><path d="M13 49h38V37H13z" fill="#a00f38"/><path d="M18 37h31V26H18z" fill="#ff5c9f"/><path d="M15 26h28V15H15z" fill="#fffdf2"/><circle cx="29" cy="10" r="5" fill="#a00f38"/>' },
-  ball: { name: 'Find the ball', colour: '#ff9cc4', icon: '<path d="M8 54 13 22h14l5 32z" fill="#7a2fd0"/><path d="M36 46 38 14h14l8 30z" fill="#0a5f80"/><circle cx="47" cy="52" r="6" fill="#bfff00" stroke="#1d0633" stroke-width="2"/>' },
-  hang: { name: 'Hang it straight', colour: '#00e5ff', icon: '<g transform="rotate(-13 32 34)"><rect x="11" y="14" width="42" height="40" fill="#1d0633"/><rect x="17" y="20" width="30" height="28" fill="#ff8a3d"/><rect x="23" y="27" width="7" height="7" fill="#fff"/><rect x="34" y="27" width="7" height="7" fill="#fff"/></g>' },
+  ball: { name: 'Find the ball', colour: '#ff9cc4', icon: '<path d="M8 54 13 22h14l5 32z" fill="#0a5f80"/><path d="M36 46 38 14h14l8 30z" fill="#0a5f80"/><circle cx="47" cy="52" r="6" fill="#bfff00" stroke="#1d0633" stroke-width="2"/>' },
+  hang: { name: 'Too many candles', colour: '#00e5ff', icon: '<g fill="#1d0633"><path d="M29 2h6v16h-6zM29 46h6v16h-6zM2 29h16v6H2zM46 29h16v6H46z"/><path d="M29 2h6v16h-6zM29 46h6v16h-6z" transform="rotate(45 32 32)"/></g><circle cx="32" cy="32" r="18" fill="#a00f38"/><circle cx="32" cy="32" r="13.500" fill="#ff9cc4"/><circle cx="32" cy="32" r="4" fill="#fffdf2"/>' },
   odd: { name: 'Odd one out', colour: '#bfff00', icon: '<rect x="7" y="8" width="21" height="21" rx="5" fill="#a00f38"/><rect x="36" y="8" width="21" height="21" rx="5" fill="#a00f38"/><rect x="7" y="37" width="21" height="21" rx="5" fill="#a00f38"/><rect x="36" y="37" width="21" height="21" rx="5" fill="#e0507a"/>' },
 };
 
@@ -69,18 +69,18 @@ const play = {
   },
 
   ball(el) {
-    const spot = [18, 50, 82], tones = ['#ff5c9f', '#ffd36a', '#4cc9e0'];
+    const spot = [18, 50, 82], cupColour = '#ff5c9f'; // all three the same, so you have to watch
     const f = frame(el, 'cups', {
       title: 'Find the ball', how: `Watch the ball, follow the cup. It gets faster. Find it ${HARD.ballRounds} times in a row.`, easyOn: 'Slow it down', easyOff: 'Back to full speed',
       async start() {
         for (let round = 1; round <= HARD.ballRounds; round++) {
           f.n(`${round}/${HARD.ballRounds}`);
           const ball = Math.floor(Math.random() * 3); let slot = [0, 1, 2];
-          f.play.innerHTML = '<div class="cups-table"></div><p class="ask" hidden>Which one?</p>' + slot.map((c) => `<button type="button" class="cup" disabled style="left:${spot[c]}%" aria-label="Cup ${c + 1}">${c === ball ? '<i class="ball"></i>' : ''}<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M22 8h56l16 90a4 4 0 0 1-4 5H10a4 4 0 0 1-4-5z" fill="${tones[c]}"/><path d="M22 8h15L27 103H10a4 4 0 0 1-4-5z" fill="#fff" opacity=".28"/><path d="M8.500 84h83l2.500 14a4 4 0 0 1-4 5H10a4 4 0 0 1-4-5z" fill="#1d1030" opacity=".22"/></svg></button>`).join('');
+          f.play.innerHTML = '<div class="cups-table"></div><p class="ask" hidden>Which one?</p>' + slot.map((c) => `<button type="button" class="cup" disabled style="left:${spot[c]}%" aria-label="Cup ${c + 1}">${c === ball ? '<i class="ball"></i>' : ''}<svg viewBox="0 0 100 110" aria-hidden="true"><path d="M22 8h56l16 90a4 4 0 0 1-4 5H10a4 4 0 0 1-4-5z" fill="${cupColour}"/><path d="M22 8h15L27 103H10a4 4 0 0 1-4-5z" fill="#fff" opacity=".28"/><path d="M8.500 84h83l2.500 14a4 4 0 0 1-4 5H10a4 4 0 0 1-4-5z" fill="#1d1030" opacity=".22"/></svg></button>`).join('');
           const cups = [...f.play.querySelectorAll('.cup')], dot = $('.ball', f.play);
           await wait(250); cups[ball].classList.add('up'); await wait(950); cups[ball].classList.remove('up'); await wait(380);
           if (!f.live) return; dot.hidden = true;
-          const time = Math.max(170, 480 - round * 42) * (f.easy ? 1.8 : 1);
+          const time = Math.max(200, 500 - round * 40) * (f.easy ? 1.8 : 1);
           for (let i = 0; i < 4 + round; i++) {
             const [a, b] = pickOne([[0, 1], [1, 2], [0, 2]]), w = f.play.parentNode.clientWidth / 100;
             const moves = [a, b].map((c, k) => { const dx = (spot[slot[k ? a : b]] - spot[slot[c]]) * w; cups[c].style.zIndex = k ? 1 : 3; return cups[c].animate([{ transform: 'translate(-50%,0)' }, { transform: `translate(calc(-50% + ${dx / 2}px),${k ? -26 : 26}px) scale(${k ? 0.9 : 1.08})` }, { transform: `translate(calc(-50% + ${dx}px),0)` }], { duration: time, easing: 'ease-in-out', fill: 'forwards' }); });
@@ -102,28 +102,81 @@ const play = {
     return () => { f.live = false; };
   },
 
+  // Throw candles at a spinning cake without hitting the ones already in it. (Codes from this game still use the old id, "hang".)
   hang(el) {
-    const art = [['frog.webp', 'Frog'], ['puppet.webp', 'Puppet'], ['ghosts.webp', 'Ghosts'], ['butterflies.webp', 'Butterflies'], ['watcher.webp', 'The one with all the eyes']];
-    const f = frame(el, 'hang', {
-      title: 'Hang it straight', how: `${HARD.pictures} of my drawings, all wonky. Slide until each one's straight. I get pickier as you go.`, easyOn: 'Be less picky', easyOff: 'Be picky again',
+    const cakes = [
+      { need: 6, start: 1, icing: '#ff9cc4', sponge: '#a00f38', turn: () => 2.1 },
+      { need: 7, start: 2, icing: '#8fe3ff', sponge: '#0a5f80', turn: () => -2.7 },
+      { need: 8, start: 2, icing: '#d9b8ff', sponge: '#5a1fa8', turn: (t) => 2.7 + 1.9 * Math.sin(t * 1.9) },
+      { need: 9, start: 2, icing: '#ffd36a', sponge: '#a8480f', turn: (t) => 3.7 * Math.sin(t * 1.15 + 1) },
+      { need: 9, start: 3, icing: '#bfff00', sponge: '#2f6b00', turn: (t) => 2.3 + 2.4 * Math.sin(t * 1.3) + 1.7 * Math.sin(t * 3.1) },
+    ];
+    const GAP = 0.165, WAX = '#fffdf2', BAD = '#ff3b30', wax = ['#ff5c9f', '#fffdf2', '#4cc9e0', '#ffb52e']; // every candle looks the same, because they all count the same. wax is only for the sprinkles
+    let raf, tap;
+    const f = frame(el, 'candles', {
+      title: 'Too many candles', how: `Tap to throw a candle at the cake. The number in the middle is how many are left. Hit a candle that's already in and you're out. ${cakes.length} cakes, and they get harder.`, easyOn: 'Slow the cake down', easyOff: 'Back to full speed',
       async start() {
-        for (let i = 0; i < HARD.pictures; i++) {
-          f.n(`${i + 1}/${HARD.pictures}`);
-          const limit = Math.max(1, 2.8 - i * 0.4) * (f.easy ? 2 : 1), [src, name] = art[i % art.length];
-          // straight sits somewhere different on the slider each time, so the middle is no help
-          let zero = 0; while (Math.abs(zero) < 5) zero = Math.random() * 32 - 16;
-          f.play.innerHTML = `<div class="pic"><img src="${src}" alt="${name}"></div><div class="ctl"><input type="range" min="-25" max="25" step="0.1" value="0" aria-label="Tilt the picture"><button type="button">That's straight</button></div>`;
-          const pic = $('.pic', f.play), s = $('input', f.play), tilt = () => +s.value - zero, draw = () => { pic.style.transform = `rotate(${tilt()}deg)`; };
-          s.oninput = draw; draw(); s.focus({ preventScroll: true });
-          await new Promise((r) => { $('button', f.play).onclick = r; }); if (!f.live) return;
-          s.disabled = true; const off = Math.abs(tilt());
-          if (off > limit) { pic.style.transition = 'transform .5s cubic-bezier(.5,0,.9,.4)'; pic.style.transform = calm() ? pic.style.transform : `translateY(160%) rotate(${tilt() * 5}deg)`; await wait(700); return f.card(pickOne(['And it fell off', 'Mind the frame', 'Is the floor wonky?']), `You were ${off.toFixed(1)}° out on picture ${i + 1}.`); }
-          f.say('Straight'); pic.style.boxShadow = '0 0 0 8px #bfff00'; await wait(550); if (!f.live) return;
+        f.play.innerHTML = '<canvas class="sk-c" tabindex="0" role="img" aria-label="A spinning cake. Tap, or press the space bar, to throw a candle."></canvas>';
+        const c = $('canvas', f.play), x = c.getContext('2d'), W = 400, H = 600, dpr = Math.min(3, devicePixelRatio || 1);
+        c.width = W * dpr; c.height = H * dpr; c.focus({ preventScroll: true });
+        const cx = 200, cy = 232, R = 92, L = 62;
+        const candle = (col, lit, time) => { // drawn standing on the rim, pointing away from the cake
+          x.fillStyle = col; x.fillRect(-6, 0, 12, L); x.fillStyle = col === BAD ? '#1d063333' : '#ff5c9f';
+          for (let k = 0; k < 4; k++) { x.beginPath(); x.moveTo(-6, 8 + k * 15); x.lineTo(6, 2 + k * 15); x.lineTo(6, 8 + k * 15); x.lineTo(-6, 14 + k * 15); x.fill(); }
+          x.fillStyle = '#fff'; x.fillRect(-1, L, 2, 6);
+          if (lit) { const s = 1 + (calm() ? 0 : Math.sin(time * 17 + lit) * 0.13); x.fillStyle = '#ff8a3d'; x.beginPath(); x.ellipse(0, L + 15, 6.5, 11 * s, 0, 0, 7); x.fill(); x.fillStyle = '#fff3a8'; x.beginPath(); x.ellipse(0, L + 12, 3, 6 * s, 0, 0, 7); x.fill(); }
+        };
+        for (let i = 0; i < cakes.length; i++) {
+          const k = cakes[i], stuck = Array.from({ length: k.start }, (_, n) => ({ a: (n / k.start) * Math.PI * 2 + 0.4, col: WAX }));
+          let rot = 0, left = k.need, fly = -1, hit = null, t0 = performance.now(), last = t0, shake = 0, plop = 0; f.n(`Cake ${i + 1} of ${cakes.length}`);
+          const end = await new Promise((done) => {
+            tap = (e) => { if (e.type === 'keydown' && e.code !== 'Space' && e.code !== 'Enter') return; e.preventDefault(); if (e.repeat) return; if (fly < 0 && left && !hit) fly = 0; };
+            c.onpointerdown = tap; c.onkeydown = tap;
+            const step = (now) => {
+              if (!f.live) return done(null);
+              const dt = Math.min(0.034, (now - last) / 1000), t = (now - t0) / 1000; last = now;
+              if (!hit) rot += k.turn(t) * (f.easy ? 0.55 : 1) * dt;
+              if (fly >= 0 && !hit) {
+                fly += dt / 0.1;
+                if (fly >= 1) {
+                  const a = Math.PI / 2 - rot, near = stuck.find((s) => Math.abs(Math.atan2(Math.sin(s.a - a), Math.cos(s.a - a))) < GAP);
+                  if (near) { near.col = BAD; hit = { t: 0 }; setTimeout(() => done('lost'), 1300); }
+                  else { stuck.push({ a, col: WAX }); left--; shake = 1; plop = 1; f.say(`${left} left`); if (!left) setTimeout(() => done('won'), 620); }
+                  fly = -1;
+                }
+              }
+              shake = Math.max(0, shake - dt * 9); plop = Math.max(0, plop - dt * 4);
+              x.setTransform(dpr, 0, 0, dpr, 0, 0);
+              const g = x.createRadialGradient(cx, cy, 30, cx, cy, 420); g.addColorStop(0, '#5b2bb0'); g.addColorStop(1, '#1d0633'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+              x.save(); x.translate(cx, cy - shake * 7);
+              for (const s of stuck) { x.save(); x.rotate(rot + s.a - Math.PI / 2); x.translate(0, R - 8); candle(s.col, s.a + 1, t); x.restore(); }
+              x.rotate(rot);
+              x.fillStyle = k.sponge; x.beginPath(); x.arc(0, 0, R, 0, 7); x.fill();
+              x.fillStyle = k.icing; x.beginPath(); for (let n = 0; n < 14; n++) { const a = (n / 14) * Math.PI * 2; x.moveTo(Math.cos(a) * 78 + 15, Math.sin(a) * 78); x.arc(Math.cos(a) * 78, Math.sin(a) * 78, 15, 0, 7); } x.fill(); x.beginPath(); x.arc(0, 0, 80, 0, 7); x.fill();
+              x.fillStyle = '#fffdf2'; for (let n = 0; n < 10; n++) { const a = (n / 10) * Math.PI * 2; x.beginPath(); x.arc(Math.cos(a) * 60, Math.sin(a) * 60, 8, 0, 7); x.fill(); }
+              for (let n = 0; n < 16; n++) { x.save(); x.rotate(n * 2.4); x.translate(18 + (n * 7) % 26, 0); x.rotate(n); x.fillStyle = wax[n % 4 === 1 ? 0 : n % 4]; x.fillRect(-4, -1.5, 8, 3); x.restore(); }
+              x.restore();
+              // how many are left, in the middle of the cake
+              x.save(); x.translate(cx, cy - shake * 7); x.fillStyle = '#1d0633'; x.beginPath(); x.arc(0, 0, 44, 0, 7); x.fill();
+              x.scale(1 + plop * 0.35, 1 + plop * 0.35); x.fillStyle = plop ? '#bfff00' : '#fff'; x.font = '400 54px Anton, Impact, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+              if (left) x.fillText(left, 0, 3); else { x.strokeStyle = '#bfff00'; x.lineWidth = 9; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(-17, 1); x.lineTo(-5, 14); x.lineTo(18, -13); x.stroke(); }
+              x.restore();
+              if (hit || (left === k.need && fly < 0)) { x.fillStyle = hit ? '#ff9c94' : '#fff'; x.font = '400 32px Anton, Impact, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillText(hit ? 'YOU HIT THE RED ONE' : i ? `NEXT CAKE. ${left} MORE` : 'TAP TO THROW', cx, 455); }
+              // the one in your hand
+              if (hit) { hit.t += dt; x.save(); x.translate(cx + hit.t * 130, cy + R + 40 + hit.t * hit.t * 900 - hit.t * 120); x.rotate(hit.t * 9); candle(WAX, 0, t); x.restore(); }
+              else if (left) { const y = 480 - Math.max(0, fly) * (480 - (cy + R - 8)); x.save(); x.translate(cx, y); candle(WAX, fly >= 0 ? 0 : 1, t); x.restore(); }
+              raf = requestAnimationFrame(step);
+            };
+            raf = requestAnimationFrame(step);
+          });
+          cancelAnimationFrame(raf); if (!f.live) return;
+          if (end === 'lost') return f.card(pickOne(['That one was taken', 'Two candles, one spot', 'Fire hazard']), `Your candle hit one that was already in. You were on cake ${i + 1} of ${cakes.length}, with ${left} ${left === 1 ? 'candle' : 'candles'} to go.`);
+          f.say(`Cake ${i + 1} done`);
         }
-        f.card('Dead straight', '', won('hang'));
+        f.card('Make a wish', '', won('hang'));
       },
     });
-    return () => { f.live = false; };
+    return () => { f.live = false; cancelAnimationFrame(raf); };
   },
 
   odd(el) {
