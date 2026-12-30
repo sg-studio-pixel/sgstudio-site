@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beat a game, get 20% off | SG Studio</title>
-<meta name="claude:search" content="Four quick phone games by SG Studio: stack the cake, find the ball, hang the picture straight and spot the odd monster out. Beat one and get a one-time code for 20% off. Opened by the QR code on the studio's business card. Black page, loud colours, an open neon door.">
+<meta name="claude:search" content="Four quick phone games by SG Studio: stack the cake, find the ball, throw candles at a spinning cake and spot the odd monster out. Beat one and get a one-time code for 20% off. Opened by the QR code on the studio's business card. Black page, loud colours, an open neon door.">
 <meta name="description" content="Four little games by SG Studio. Beat one, get a one-time code for 20% off.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#000000">
@@ -68,13 +68,9 @@ dialog[open]{display:flex;flex-direction:column;align-items:center}
 .cup.up svg{transform:translateY(-62%) rotate(-7deg)}
 .ball{position:absolute;left:31%;bottom:3%;width:38%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#bfff00 40%,#7fb000)}
 .ask{position:absolute;left:0;right:0;top:22%;text-align:center;font:400 34px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
-/* straight */
-.hang{--btn:#0a5f80;background:#ffb52e linear-gradient(#0000 78%,#7a3b1d 0,#7a3b1d 79.500%,#c96a33 0)}
-.pic{position:absolute;left:19%;top:18%;width:62%;aspect-ratio:1;border:14px solid #1d0633;background:#fff;box-shadow:0 0 0 3px #ff5c9f inset,8px 12px 0 #0003}
-.pic img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
-.ctl{position:absolute;left:8%;right:8%;bottom:3.5%;display:grid;gap:4px;text-align:center}
-.ctl input{width:100%;height:44px;accent-color:#1d0633;margin:0;touch-action:none}
-.ctl button{background:#1d0633;color:#fff;border:0;min-height:50px;font-weight:700;font-size:18px}
+.sk:has(.sk-card:not([hidden])) .sk-n{visibility:hidden}
+/* candles */
+.candles{--btn:#0a5f80;background:#1d0633}
 /* odd one out */
 .odd{--btn:#a00f38;background:#0a3d52}
 .grid{position:absolute;inset:15% 5% 5%;display:grid;gap:3%}
